@@ -3,836 +3,618 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>МО в Казахстане — выбор университета</title>
+<title>МО в Казахстане</title>
 <style>
-  :root {
-    --blue: #1a56db;
-    --blue-light: #e8f0fe;
-    --blue-dark: #1240a8;
-    --gold: #d4a017;
-    --gold-light: #fef9e7;
-    --gray: #6b7280;
-    --gray-light: #f3f4f6;
-    --gray-border: #e5e7eb;
-    --text: #111827;
-    --text-soft: #374151;
-    --white: #ffffff;
-    --radius: 12px;
-    --shadow: 0 4px 24px rgba(0,0,0,0.08);
-    --shadow-hover: 0 8px 32px rgba(26,86,219,0.15);
-  }
+:root {
+  --blue:#1a56db;--blue-d:#1240a8;--blue-l:#e8f0fe;
+  --gray:#6b7280;--gray-l:#f3f4f6;--gray-b:#e5e7eb;
+  --text:#111827;--text-s:#374151;
+  --r:12px;--sh:0 4px 24px rgba(0,0,0,.08);--sh2:0 8px 32px rgba(26,86,219,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:#f8faff;line-height:1.6}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-b)}
+.nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px}
+.nav-logo{font-weight:800;font-size:1rem;color:var(--blue);text-decoration:none}
+.nav-links{display:flex;gap:4px}
+.nav-links a{font-size:.85rem;color:var(--gray);text-decoration:none;padding:6px 11px;border-radius:8px;transition:all .2s}
+.nav-links a:hover{background:var(--blue-l);color:var(--blue)}
+.lang-sw{display:flex;gap:4px;margin-left:12px}
+.lang-btn{border:1px solid var(--gray-b);background:none;border-radius:8px;padding:5px 10px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--gray);transition:all .2s}
+.lang-btn.active,.lang-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
 
-  body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--text);
-    background: #f8faff;
-    line-height: 1.6;
-  }
+.hero{background:linear-gradient(135deg,#0c1a4e 0%,#1a56db 65%,#2563eb 100%);color:#fff;text-align:center;padding:72px 20px 90px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 16px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:800;line-height:1.2;margin-bottom:14px}
+.hero p{font-size:1rem;opacity:.85;max-width:540px;margin:0 auto 32px}
+.hero-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none;border:none;transition:all .2s}
+.btn-w{background:#fff;color:var(--blue)}.btn-w:hover{background:var(--blue-l);transform:translateY(-1px)}
+.btn-o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}.btn-o:hover{background:rgba(255,255,255,.1);border-color:#fff}
 
-  /* NAV */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(255,255,255,0.95);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--gray-border);
-    padding: 0 24px;
-  }
-  .nav-inner {
-    max-width: 1100px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 60px;
-  }
-  .nav-logo { font-weight: 700; font-size: 1rem; color: var(--blue); text-decoration: none; }
-  .nav-links { display: flex; gap: 8px; }
-  .nav-links a {
-    font-size: 0.875rem; color: var(--gray); text-decoration: none;
-    padding: 6px 12px; border-radius: 8px; transition: all 0.2s;
-  }
-  .nav-links a:hover { background: var(--blue-light); color: var(--blue); }
+.stats-bar{background:#fff;border-bottom:1px solid var(--gray-b);padding:18px 20px}
+.stats-inner{max-width:1160px;margin:0 auto;display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:1.5rem;font-weight:800;color:var(--blue)}
+.stat-label{font-size:.78rem;color:var(--gray);margin-top:2px}
 
-  /* HERO */
-  .hero {
-    background: linear-gradient(135deg, #0f2057 0%, #1a56db 60%, #2563eb 100%);
-    color: white; text-align: center;
-    padding: 80px 24px 100px;
-    position: relative; overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  }
-  .hero-tag {
-    display: inline-block;
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 20px; padding: 4px 16px;
-    font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
-  .hero p { font-size: 1.05rem; opacity: 0.85; max-width: 560px; margin: 0 auto 36px; }
-  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; padding: 12px 24px; border-radius: 10px;
-    font-weight: 600; font-size: 0.95rem; cursor: pointer;
-    text-decoration: none; border: none; transition: all 0.2s;
-  }
-  .btn-white { background: white; color: var(--blue); }
-  .btn-white:hover { background: var(--blue-light); transform: translateY(-1px); }
-  .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); }
-  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+section{padding:60px 20px}
+.si{max-width:1160px;margin:0 auto}
+.sec-title{font-size:clamp(1.3rem,3vw,1.75rem);font-weight:800;margin-bottom:6px}
+.sec-sub{color:var(--gray);font-size:.95rem;margin-bottom:32px}
 
-  /* STATS BAR */
-  .stats-bar {
-    background: white; border-bottom: 1px solid var(--gray-border);
-    padding: 20px 24px;
-  }
-  .stats-inner {
-    max-width: 1100px; margin: 0 auto;
-    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
-  }
-  .stat { text-align: center; }
-  .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--blue); }
-  .stat-label { font-size: 0.8rem; color: var(--gray); margin-top: 2px; }
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.fb{border:1.5px solid var(--gray-b);background:#fff;border-radius:20px;padding:6px 16px;font-size:.83rem;font-weight:600;cursor:pointer;color:var(--gray);transition:all .2s}
+.fb.active,.fb:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
 
-  /* SECTION */
-  section { padding: 64px 24px; }
-  .section-inner { max-width: 1100px; margin: 0 auto; }
-  .section-title {
-    font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800;
-    margin-bottom: 8px;
-  }
-  .section-sub { color: var(--gray); font-size: 1rem; margin-bottom: 40px; }
+#universities{background:#fff}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.ucard{background:#fff;border:1px solid var(--gray-b);border-radius:var(--r);padding:22px;box-shadow:var(--sh);transition:all .25s;cursor:pointer}
+.ucard:hover{box-shadow:var(--sh2);transform:translateY(-3px);border-color:var(--blue)}
+.ucard-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.ubadge{font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.bg-gov{background:#e0f2fe;color:#0369a1}.bg-auto{background:#fef3c7;color:#b45309}.bg-prv{background:#f0fdf4;color:#16a34a}
+.uname{font-size:1rem;font-weight:800;line-height:1.3;margin-bottom:3px}
+.ucity{font-size:.82rem;color:var(--gray);margin-bottom:14px}
+.ufacts{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.ufact{display:flex;align-items:flex-start;gap:7px;font-size:.855rem}
+.fi{flex-shrink:0;width:18px;text-align:center}
+.utags{display:flex;flex-wrap:wrap;gap:5px}
+.utag{font-size:.73rem;padding:3px 10px;border-radius:20px;background:var(--gray-l);color:var(--text-s)}
+.ufoot{margin-top:14px;padding-top:14px;border-top:1px solid var(--gray-b);display:flex;justify-content:space-between;align-items:center}
+.gy{color:#16a34a;font-weight:700;font-size:.82rem}.gn{color:#dc2626;font-size:.82rem}
+.dbtn{font-size:.78rem;color:var(--blue);border:1px solid var(--blue);border-radius:8px;padding:4px 12px;cursor:pointer;background:none;transition:all .2s}
+.dbtn:hover{background:var(--blue);color:#fff}
 
-  /* QUIZ */
-  #quiz { background: var(--blue-light); }
-  .quiz-box {
-    background: white; border-radius: var(--radius);
-    padding: 36px; box-shadow: var(--shadow);
-    max-width: 680px; margin: 0 auto;
-  }
-  .quiz-step { display: none; }
-  .quiz-step.active { display: block; }
-  .quiz-question { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; }
-  .quiz-progress {
-    display: flex; gap: 6px; margin-bottom: 28px;
-  }
-  .quiz-progress span {
-    flex: 1; height: 4px; border-radius: 2px; background: var(--gray-border);
-    transition: background 0.3s;
-  }
-  .quiz-progress span.done { background: var(--blue); }
-  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
-  .quiz-opt {
-    border: 2px solid var(--gray-border); border-radius: 10px;
-    padding: 12px 18px; cursor: pointer; font-size: 0.95rem;
-    transition: all 0.2s; text-align: left; background: white;
-    color: var(--text); display: flex; align-items: center; gap: 10px;
-  }
-  .quiz-opt:hover { border-color: var(--blue); background: var(--blue-light); color: var(--blue); }
-  .quiz-opt .opt-icon { font-size: 1.1rem; }
-  .quiz-result { display: none; }
-  .quiz-result.active { display: block; }
-  .result-cards { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
-  .result-card {
-    border: 2px solid var(--gray-border); border-radius: 10px; padding: 16px 20px;
-    display: flex; align-items: center; gap: 16px;
-  }
-  .result-card.top { border-color: var(--blue); background: var(--blue-light); }
-  .result-medal { font-size: 1.8rem; }
-  .result-name { font-weight: 700; font-size: 1rem; }
-  .result-sub { font-size: 0.85rem; color: var(--gray); margin-top: 2px; }
-  .quiz-restart {
-    background: none; border: none; color: var(--blue); cursor: pointer;
-    font-size: 0.9rem; margin-top: 20px; text-decoration: underline;
-  }
+.modal-ov{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.52);backdrop-filter:blur(4px);padding:20px;overflow-y:auto}
+.modal-ov.open{display:flex;align-items:flex-start;justify-content:center}
+.modal{background:#fff;border-radius:var(--r);padding:32px;max-width:640px;width:100%;position:relative;margin:auto;animation:mIn .22s ease}
+@keyframes mIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.mclose{position:absolute;top:14px;right:14px;background:var(--gray-l);border:none;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.mclose:hover{background:var(--gray-b)}
+.mtitle{font-size:1.25rem;font-weight:800;margin-bottom:3px}
+.mcity{color:var(--gray);font-size:.88rem;margin-bottom:20px}
+.mfacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.mfact{background:var(--gray-l);border-radius:8px;padding:11px 13px}
+.mfl{font-size:.72rem;color:var(--gray);margin-bottom:2px}
+.mfv{font-weight:700;font-size:.92rem}
+.msec{margin-bottom:18px}
+.msec h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gray);margin-bottom:9px}
+.lpro,.lcon,.lcur{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:.875rem}
+.lpro li::before{content:'✓ ';color:#16a34a;font-weight:700}
+.lcon li::before{content:'✗ ';color:#dc2626;font-weight:700}
+.lcur li::before{content:'• ';color:var(--blue)}
+.mweb{display:inline-block;margin-top:6px;color:var(--blue);text-decoration:none;font-size:.88rem}
+.mweb:hover{text-decoration:underline}
 
-  /* UNI CARDS */
-  #universities { background: white; }
-  .uni-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 24px;
-  }
-  .uni-card {
-    background: white; border: 1px solid var(--gray-border);
-    border-radius: var(--radius); padding: 24px;
-    box-shadow: var(--shadow); transition: all 0.25s;
-    cursor: pointer;
-  }
-  .uni-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); border-color: var(--blue); }
-  .uni-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-  .uni-badge {
-    font-size: 0.7rem; font-weight: 600; padding: 3px 10px;
-    border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em;
-    white-space: nowrap;
-  }
-  .badge-gov { background: #e0f2fe; color: #0369a1; }
-  .badge-auto { background: #fef3c7; color: #b45309; }
-  .badge-private { background: #f0fdf4; color: #16a34a; }
-  .uni-name { font-size: 1.05rem; font-weight: 800; line-height: 1.3; margin-bottom: 4px; }
-  .uni-city { font-size: 0.85rem; color: var(--gray); margin-bottom: 16px; }
-  .uni-facts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-  .uni-fact { display: flex; align-items: flex-start; gap: 8px; font-size: 0.875rem; }
-  .uni-fact-icon { flex-shrink: 0; width: 18px; text-align: center; }
-  .uni-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-  .uni-tag {
-    font-size: 0.75rem; padding: 3px 10px; border-radius: 20px;
-    background: var(--gray-light); color: var(--text-soft);
-  }
-  .uni-card-footer {
-    margin-top: 16px; padding-top: 16px;
-    border-top: 1px solid var(--gray-border);
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .grant-yes { color: #16a34a; font-weight: 600; font-size: 0.85rem; }
-  .grant-no { color: #dc2626; font-size: 0.85rem; }
-  .uni-detail-btn {
-    font-size: 0.8rem; color: var(--blue); border: 1px solid var(--blue);
-    border-radius: 8px; padding: 4px 12px; cursor: pointer;
-    background: none; transition: all 0.2s;
-  }
-  .uni-detail-btn:hover { background: var(--blue); color: white; }
+#compare{background:var(--gray-l)}
+.twrap{overflow-x:auto;border-radius:var(--r);box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.875rem}
+thead th{background:var(--blue);color:#fff;padding:13px 14px;text-align:left;font-weight:700;white-space:nowrap}
+thead th:first-child{border-radius:var(--r) 0 0 0}thead th:last-child{border-radius:0 var(--r) 0 0}
+tbody tr{border-bottom:1px solid var(--gray-b);transition:background .15s;cursor:pointer}
+tbody tr:hover{background:var(--blue-l)}tbody tr:last-child{border-bottom:none}
+td{padding:12px 14px;vertical-align:middle}td:first-child{font-weight:700}
+.cy{color:#16a34a;font-weight:700}.cn{color:#dc2626}
+.lpills{display:flex;flex-wrap:wrap;gap:3px}
+.lp{font-size:.68rem;padding:2px 7px;border-radius:10px;background:var(--blue-l);color:var(--blue);font-weight:600}
 
-  /* MODAL */
-  .modal-overlay {
-    display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
-    padding: 20px; overflow-y: auto;
-  }
-  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
-  .modal {
-    background: white; border-radius: var(--radius);
-    padding: 36px; max-width: 640px; width: 100%;
-    position: relative; margin: auto;
-    animation: modalIn 0.25s ease;
-  }
-  @keyframes modalIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
-  .modal-close {
-    position: absolute; top: 16px; right: 16px;
-    background: var(--gray-light); border: none; border-radius: 8px;
-    width: 32px; height: 32px; cursor: pointer; font-size: 1.1rem;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .modal-close:hover { background: var(--gray-border); }
-  .modal-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
-  .modal-city { color: var(--gray); font-size: 0.9rem; margin-bottom: 24px; }
-  .modal-section { margin-bottom: 20px; }
-  .modal-section h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray); margin-bottom: 10px; }
-  .pros-list, .cons-list, .curr-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-  .pros-list li::before { content: '✓ '; color: #16a34a; font-weight: 700; }
-  .cons-list li::before { content: '✗ '; color: #dc2626; font-weight: 700; }
-  .curr-list li::before { content: '• '; color: var(--blue); }
-  .modal-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-  .modal-fact { background: var(--gray-light); border-radius: 8px; padding: 12px 14px; }
-  .modal-fact-label { font-size: 0.75rem; color: var(--gray); margin-bottom: 2px; }
-  .modal-fact-val { font-weight: 700; font-size: 0.95rem; }
-  .modal-website {
-    display: inline-block; margin-top: 8px;
-    color: var(--blue); text-decoration: none; font-size: 0.9rem;
-  }
-  .modal-website:hover { text-decoration: underline; }
+#quiz{background:var(--blue-l)}
+.qbox{background:#fff;border-radius:var(--r);padding:32px;box-shadow:var(--sh);max-width:660px;margin:0 auto}
+.qstep{display:none}.qstep.active{display:block}
+.qprog{display:flex;gap:6px;margin-bottom:26px}
+.qprog span{flex:1;height:4px;border-radius:2px;background:var(--gray-b);transition:background .3s}
+.qprog span.done{background:var(--blue)}
+.qtxt{font-size:1.05rem;font-weight:700;margin-bottom:18px}
+.qopts{display:flex;flex-direction:column;gap:9px}
+.qopt{border:2px solid var(--gray-b);border-radius:10px;padding:11px 16px;cursor:pointer;font-size:.92rem;transition:all .2s;text-align:left;background:#fff;color:var(--text);display:flex;align-items:center;gap:10px}
+.qopt:hover{border-color:var(--blue);background:var(--blue-l);color:var(--blue)}
+.qres{display:none}.qres.active{display:block}
+.rcards{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.rcard{border:2px solid var(--gray-b);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s}
+.rcard:hover,.rcard.top{border-color:var(--blue);background:var(--blue-l)}
+.rmed{font-size:1.7rem}.rname{font-weight:700;font-size:.97rem}.rsub{font-size:.82rem;color:var(--gray);margin-top:2px}
+.qrestart{background:none;border:none;color:var(--blue);cursor:pointer;font-size:.88rem;margin-top:18px;text-decoration:underline}
 
-  /* COMPARE TABLE */
-  #compare { background: var(--gray-light); }
-  .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
-  table { width: 100%; border-collapse: collapse; background: white; font-size: 0.9rem; }
-  thead th {
-    background: #1a56db; color: white; padding: 14px 16px;
-    text-align: left; font-weight: 700; white-space: nowrap;
-  }
-  thead th:first-child { border-radius: var(--radius) 0 0 0; }
-  thead th:last-child { border-radius: 0 var(--radius) 0 0; }
-  tbody tr { border-bottom: 1px solid var(--gray-border); transition: background 0.15s; }
-  tbody tr:hover { background: var(--blue-light); }
-  tbody tr:last-child { border-bottom: none; }
-  td { padding: 13px 16px; vertical-align: middle; }
-  td:first-child { font-weight: 700; }
-  .cell-yes { color: #16a34a; font-weight: 700; }
-  .cell-no { color: #dc2626; }
-  .cell-lang { display: flex; flex-wrap: wrap; gap: 4px; }
-  .lang-pill {
-    font-size: 0.7rem; padding: 2px 8px; border-radius: 10px;
-    background: var(--blue-light); color: var(--blue); font-weight: 600;
-  }
+#admission{background:#fff}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.acard{border:1px solid var(--gray-b);border-radius:var(--r);padding:22px;background:#fff;box-shadow:var(--sh)}
+.acard h3{font-size:.95rem;font-weight:700;margin-bottom:11px;color:var(--blue)}
+.acard ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.acard li{font-size:.855rem;padding-left:14px;position:relative}
+.acard li::before{content:'→';position:absolute;left:0;color:var(--blue)}
 
-  /* ADMISSION */
-  #admission { background: white; }
-  .admission-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
-  }
-  .adm-card {
-    border: 1px solid var(--gray-border); border-radius: var(--radius);
-    padding: 24px; background: white; box-shadow: var(--shadow);
-  }
-  .adm-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: var(--blue); }
-  .adm-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .adm-card li { font-size: 0.875rem; padding-left: 16px; position: relative; }
-  .adm-card li::before { content: '→'; position: absolute; left: 0; color: var(--blue); }
+#careers{background:linear-gradient(135deg,#0c1a4e 0%,#1a56db 100%);color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.ccard{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:18px;transition:all .2s}
+.ccard:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.cico{font-size:1.7rem;margin-bottom:9px}
+.ctit{font-weight:700;font-size:.92rem;margin-bottom:3px}
+.csub{font-size:.78rem;opacity:.75}
 
-  /* CAREERS */
-  #careers { background: linear-gradient(135deg, #0f2057 0%, #1a56db 100%); color: white; }
-  #careers .section-title { color: white; }
-  #careers .section-sub { color: rgba(255,255,255,0.7); }
-  .careers-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
-  }
-  .career-card {
-    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
-    border-radius: var(--radius); padding: 20px; transition: all 0.2s;
-  }
-  .career-card:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
-  .career-icon { font-size: 1.8rem; margin-bottom: 10px; }
-  .career-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
-  .career-sub { font-size: 0.8rem; opacity: 0.75; }
+#recs{background:var(--gray-l)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.rcard2{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh);border-left:4px solid var(--blue)}
+.rgoal{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--gray);margin-bottom:5px}
+.runi{font-weight:800;font-size:.97rem;color:var(--blue)}
 
-  /* RECOMMENDATIONS */
-  #recs { background: var(--gray-light); }
-  .recs-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
-  }
-  .rec-card {
-    background: white; border-radius: var(--radius); padding: 20px;
-    box-shadow: var(--shadow); border-left: 4px solid var(--blue);
-  }
-  .rec-goal { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray); margin-bottom: 6px; }
-  .rec-uni { font-weight: 800; font-size: 1rem; color: var(--blue); }
+footer{background:#0c1a4e;color:rgba(255,255,255,.6);text-align:center;padding:28px 20px;font-size:.82rem}
+footer strong{color:#fff}
 
-  /* FOOTER */
-  footer {
-    background: #0f2057; color: rgba(255,255,255,0.6);
-    text-align: center; padding: 32px 24px; font-size: 0.85rem;
-  }
-  footer strong { color: white; }
-
-  /* RESPONSIVE */
-  @media (max-width: 600px) {
-    .nav-links { display: none; }
-    .hero { padding: 56px 16px 72px; }
-    .modal-facts { grid-template-columns: 1fr; }
-    section { padding: 48px 16px; }
-  }
+@media(max-width:640px){
+  .nav-links{display:none}
+  .mfacts{grid-template-columns:1fr}
+  section{padding:44px 14px}
+}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a class="nav-logo" href="#">🎓 МО в Казахстане</a>
+    <a class="nav-logo" href="#">🎓 <span data-i18n="siteTitle">МО в Казахстане</span></a>
     <div class="nav-links">
-      <a href="#quiz">Подбор</a>
-      <a href="#universities">Вузы</a>
-      <a href="#compare">Сравнение</a>
-      <a href="#admission">Поступление</a>
-      <a href="#careers">Карьера</a>
+      <a href="#quiz" data-i18n="navQuiz">Подбор</a>
+      <a href="#universities" data-i18n="navUnis">Вузы</a>
+      <a href="#compare" data-i18n="navCompare">Сравнение</a>
+      <a href="#admission" data-i18n="navAdmission">Поступление</a>
+      <a href="#careers" data-i18n="navCareers">Карьера</a>
+    </div>
+    <div class="lang-sw">
+      <button class="lang-btn active" onclick="setLang('ru')">РУ</button>
+      <button class="lang-btn" onclick="setLang('kz')">ҚАЗ</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
     </div>
   </div>
 </nav>
 
-<!-- HERO -->
 <header class="hero">
-  <div class="hero-tag">Специальность «Международные отношения»</div>
-  <h1>Выбери свой университет<br>в Казахстане</h1>
-  <p>Сравнительный анализ 5 ведущих вузов — рейтинги, стоимость, гранты и карьерные перспективы</p>
-  <div class="hero-actions">
-    <a href="#quiz" class="btn btn-white">🎯 Подобрать вуз</a>
-    <a href="#universities" class="btn btn-outline">Смотреть все вузы</a>
+  <div class="hero-tag" data-i18n="heroTag">Специальность «Международные отношения»</div>
+  <h1 data-i18n="heroTitle">Выбери свой университет<br>в Казахстане</h1>
+  <p data-i18n="heroSub">Сравнительный анализ ведущих вузов — рейтинги, стоимость, гранты и карьерные перспективы</p>
+  <div class="hero-acts">
+    <a href="#quiz" class="btn btn-w" data-i18n="heroBtn1">🎯 Подобрать вуз</a>
+    <a href="#universities" class="btn btn-o" data-i18n="heroBtn2">Смотреть все вузы</a>
   </div>
 </header>
 
-<!-- STATS -->
 <div class="stats-bar">
   <div class="stats-inner">
-    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Университетов</div></div>
-    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Вуза с гос. грантом</div></div>
-    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Города</div></div>
-    <div class="stat"><div class="stat-num">$5K–$15K</div><div class="stat-label">Диапазон стоимости/год</div></div>
+    <div class="stat"><div class="stat-num">17</div><div class="stat-label" data-i18n="statUnis">Университетов</div></div>
+    <div class="stat"><div class="stat-num">13</div><div class="stat-label" data-i18n="statGrants">С гос. грантом</div></div>
+    <div class="stat"><div class="stat-num">9</div><div class="stat-label" data-i18n="statCities">Городов</div></div>
+    <div class="stat"><div class="stat-num">$5K–$15K</div><div class="stat-label" data-i18n="statCost">Диапазон стоимости/год</div></div>
   </div>
 </div>
 
-<!-- QUIZ -->
 <section id="quiz">
-  <div class="section-inner">
-    <h2 class="section-title">🎯 Подбор университета</h2>
-    <p class="section-sub">Ответь на 4 вопроса — получи персональную рекомендацию</p>
-    <div class="quiz-box">
-      <div class="quiz-progress" id="quizProgress">
-        <span></span><span></span><span></span><span></span>
-      </div>
-
-      <!-- Step 1 -->
-      <div class="quiz-step active" data-step="0">
-        <div class="quiz-question">1. Какой город предпочитаешь?</div>
-        <div class="quiz-options">
-          <button class="quiz-opt" onclick="quizAnswer('city','almaty')"><span class="opt-icon">🌆</span> Алматы</button>
-          <button class="quiz-opt" onclick="quizAnswer('city','astana')"><span class="opt-icon">🏙</span> Астана</button>
-          <button class="quiz-opt" onclick="quizAnswer('city','any')"><span class="opt-icon">🗺</span> Без разницы</button>
+  <div class="si">
+    <h2 class="sec-title" data-i18n="quizTitle">🎯 Подбор университета</h2>
+    <p class="sec-sub" data-i18n="quizSub">Ответь на 4 вопроса — получи персональную рекомендацию</p>
+    <div class="qbox">
+      <div class="qprog" id="qProg"><span></span><span></span><span></span><span></span></div>
+      <div class="qstep active" data-step="0">
+        <div class="qtxt" data-i18n="q1">1. Какой город предпочитаешь?</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa('city','almaty')">🌆 <span data-i18n="oAlmaty">Алматы</span></button>
+          <button class="qopt" onclick="qa('city','astana')">🏙 <span data-i18n="oAstana">Астана</span></button>
+          <button class="qopt" onclick="qa('city','other')">🏘 <span data-i18n="oOtherCity">Другой регион</span></button>
+          <button class="qopt" onclick="qa('city','any')">🗺 <span data-i18n="oAny">Без разницы</span></button>
         </div>
       </div>
-
-      <!-- Step 2 -->
-      <div class="quiz-step" data-step="1">
-        <div class="quiz-question">2. На каком языке хочешь учиться?</div>
-        <div class="quiz-options">
-          <button class="quiz-opt" onclick="quizAnswer('language','kz_ru')"><span class="opt-icon">🇰🇿</span> Казахский или Русский</button>
-          <button class="quiz-opt" onclick="quizAnswer('language','en')"><span class="opt-icon">🇬🇧</span> Английский</button>
-          <button class="quiz-opt" onclick="quizAnswer('language','any')"><span class="opt-icon">🌐</span> Без разницы</button>
+      <div class="qstep" data-step="1">
+        <div class="qtxt" data-i18n="q2">2. На каком языке хочешь учиться?</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa('language','kz_ru')">🇰🇿 <span data-i18n="oKzRu">Казахский или Русский</span></button>
+          <button class="qopt" onclick="qa('language','en')">🇬🇧 <span data-i18n="oEn">Английский</span></button>
+          <button class="qopt" onclick="qa('language','any')">🌐 <span data-i18n="oAny">Без разницы</span></button>
         </div>
       </div>
-
-      <!-- Step 3 -->
-      <div class="quiz-step" data-step="2">
-        <div class="quiz-question">3. Какова твоя карьерная цель?</div>
-        <div class="quiz-options">
-          <button class="quiz-opt" onclick="quizAnswer('goal','diplomacy')"><span class="opt-icon">🤝</span> Дипломатия / МИД</button>
-          <button class="quiz-opt" onclick="quizAnswer('goal','gov')"><span class="opt-icon">🏛</span> Государственная служба в Астане</button>
-          <button class="quiz-opt" onclick="quizAnswer('goal','international')"><span class="opt-icon">🌍</span> Международные организации (ООН, НКО)</button>
-          <button class="quiz-opt" onclick="quizAnswer('goal','business')"><span class="opt-icon">💼</span> Бизнес + международные отношения</button>
+      <div class="qstep" data-step="2">
+        <div class="qtxt" data-i18n="q3">3. Какова твоя карьерная цель?</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa('goal','diplomacy')">🤝 <span data-i18n="oDiplomacy">Дипломатия / МИД</span></button>
+          <button class="qopt" onclick="qa('goal','gov')">🏛 <span data-i18n="oGov">Государственная служба</span></button>
+          <button class="qopt" onclick="qa('goal','international')">🌍 <span data-i18n="oIntl">Международные организации (ООН, НКО)</span></button>
+          <button class="qopt" onclick="qa('goal','business')">💼 <span data-i18n="oBiz">Бизнес + МО</span></button>
         </div>
       </div>
-
-      <!-- Step 4 -->
-      <div class="quiz-step" data-step="3">
-        <div class="quiz-question">4. Какой у тебя бюджет на обучение?</div>
-        <div class="quiz-options">
-          <button class="quiz-opt" onclick="quizAnswer('budget','grant')"><span class="opt-icon">🎓</span> Гос. грант / бюджетное место</button>
-          <button class="quiz-opt" onclick="quizAnswer('budget','mid')"><span class="opt-icon">💛</span> До $6 000/год (~2,7 млн ₸)</button>
-          <button class="quiz-opt" onclick="quizAnswer('budget','high')"><span class="opt-icon">💎</span> До $15 000/год (~7,2 млн ₸)</button>
+      <div class="qstep" data-step="3">
+        <div class="qtxt" data-i18n="q4">4. Какой у тебя бюджет?</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa('budget','grant')">🎓 <span data-i18n="oGrant">Гос. грант / бюджетное место</span></button>
+          <button class="qopt" onclick="qa('budget','mid')">💛 <span data-i18n="oMid">До $6 000/год (~2,7 млн ₸)</span></button>
+          <button class="qopt" onclick="qa('budget','high')">💎 <span data-i18n="oHigh">До $15 000/год (~7,2 млн ₸)</span></button>
         </div>
       </div>
-
-      <!-- Result -->
-      <div class="quiz-result" id="quizResult">
-        <div class="quiz-question">✨ Рекомендуем тебе:</div>
-        <div class="result-cards" id="resultCards"></div>
-        <button class="quiz-restart" onclick="quizRestart()">🔄 Пройти снова</button>
+      <div class="qres" id="qResult">
+        <div class="qtxt" data-i18n="resTitle">✨ Рекомендуем тебе:</div>
+        <div class="rcards" id="resCards"></div>
+        <button class="qrestart" onclick="qRestart()" data-i18n="resRestart">🔄 Пройти снова</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- UNIVERSITIES -->
 <section id="universities">
-  <div class="section-inner">
-    <h2 class="section-title">🏛 Университеты</h2>
-    <p class="section-sub">Нажми на карточку, чтобы увидеть подробную информацию</p>
-    <div class="uni-grid" id="uniGrid"></div>
+  <div class="si">
+    <h2 class="sec-title" data-i18n="unisTitle">🏛 Университеты</h2>
+    <p class="sec-sub" data-i18n="unisSub">Нажми на карточку для подробной информации</p>
+    <div class="filter-bar" id="cityFilter"></div>
+    <div class="ugrid" id="uniGrid"></div>
   </div>
 </section>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-  <div class="modal" id="modal">
-    <button class="modal-close" onclick="closeModalDirect()">✕</button>
-    <div id="modalContent"></div>
+<div class="modal-ov" id="modalOv" onclick="closeMO(event)">
+  <div class="modal">
+    <button class="mclose" onclick="closeM()">✕</button>
+    <div id="mContent"></div>
   </div>
 </div>
 
-<!-- COMPARE TABLE -->
 <section id="compare">
-  <div class="section-inner">
-    <h2 class="section-title">⚖️ Сравнительная таблица</h2>
-    <p class="section-sub">Все пять университетов по ключевым параметрам</p>
-    <div class="table-wrap">
+  <div class="si">
+    <h2 class="sec-title" data-i18n="cmpTitle">⚖️ Сравнительная таблица</h2>
+    <p class="sec-sub" data-i18n="cmpSub">Все вузы по ключевым параметрам. Нажми на строку для деталей.</p>
+    <div class="twrap">
       <table>
-        <thead>
-          <tr>
-            <th>Университет</th>
-            <th>Город</th>
-            <th>Языки</th>
-            <th>Стоимость/год</th>
-            <th>Гос. грант</th>
-            <th>QS рейтинг</th>
-          </tr>
-        </thead>
-        <tbody id="compareTable"></tbody>
+        <thead><tr>
+          <th data-i18n="thName">Университет</th>
+          <th data-i18n="thCity">Город</th>
+          <th data-i18n="thLang">Языки</th>
+          <th data-i18n="thCost">Стоимость/год</th>
+          <th data-i18n="thGrant">Гос. грант</th>
+          <th data-i18n="thQs">QS</th>
+        </tr></thead>
+        <tbody id="cmpBody"></tbody>
       </table>
     </div>
   </div>
 </section>
 
-<!-- ADMISSION -->
 <section id="admission">
-  <div class="section-inner">
-    <h2 class="section-title">📋 Условия поступления</h2>
-    <p class="section-sub">ЕНТ, документы, сроки и гранты</p>
-    <div class="admission-grid">
-      <div class="adm-card">
-        <h3>Гос. вузы (КазНУ, Ablai Khan, ЕНУ)</h3>
-        <ul>
-          <li>ЕНТ: Иностранный язык + Всемирная история</li>
-          <li>Подача документов через egov.kz</li>
-          <li>Гос. грант полностью покрывает обучение</li>
-          <li>Зачисление на грант — до 25 августа</li>
-          <li>Вступительный предмет: профильный ЕНТ</li>
-        </ul>
-      </div>
-      <div class="adm-card">
-        <h3>Назарбаев Университет (НУ)</h3>
-        <ul>
-          <li>ЕНТ от 85 баллов (английский язык)</li>
-          <li>Обязательно IELTS или внутренний NUET</li>
-          <li>Одинаковые требования для казахстанцев и иностранцев</li>
-          <li>100% обучение на английском</li>
-          <li>Доступны внутренние и государственные гранты</li>
-        </ul>
-      </div>
-      <div class="adm-card">
-        <h3>КИМЭП (KIMEP University)</h3>
-        <ul>
-          <li>Минимальный TOEFL: 46 баллов</li>
-          <li>Кредитная система — гибкая нагрузка</li>
-          <li>Внутренние программы финансовой поддержки</li>
-          <li>Государственные гранты недоступны (частный вуз)</li>
-          <li>100% обучение на английском</li>
-        </ul>
-      </div>
-      <div class="adm-card">
-        <h3>Гранты и стипендии</h3>
-        <ul>
-          <li>Государственный грант — по результатам ЕНТ</li>
-          <li>Университетские стипендии за успеваемость</li>
-          <li>Болашак — для обучения за рубежом</li>
-          <li>Гранты от компаний и отраслевых фондов</li>
-          <li>Международные стипендиальные программы</li>
-        </ul>
-      </div>
+  <div class="si">
+    <h2 class="sec-title" data-i18n="admTitle">📋 Условия поступления</h2>
+    <p class="sec-sub" data-i18n="admSub">ЕНТ, документы, сроки и гранты</p>
+    <div class="agrid">
+      <div class="acard"><h3 data-i18n="adm1h">Гос. вузы (КазНУ, Ablai Khan, ЕНУ и региональные)</h3><ul>
+        <li data-i18n="adm1_1">ЕНТ: Иностранный язык + Всемирная история</li>
+        <li data-i18n="adm1_2">Подача документов через egov.kz</li>
+        <li data-i18n="adm1_3">Гос. грант полностью покрывает обучение</li>
+        <li data-i18n="adm1_4">Зачисление на грант — до 25 августа</li>
+        <li data-i18n="adm1_5">Коды программ: 6B03101 / 6B03102 / 6B03104</li>
+      </ul></div>
+      <div class="acard"><h3 data-i18n="adm2h">Назарбаев Университет (НУ)</h3><ul>
+        <li data-i18n="adm2_1">ЕНТ от 85 баллов (английский язык)</li>
+        <li data-i18n="adm2_2">Обязательно IELTS или внутренний NUET</li>
+        <li data-i18n="adm2_3">Одинаковые требования для всех</li>
+        <li data-i18n="adm2_4">100% обучение на английском</li>
+        <li data-i18n="adm2_5">Доступны внутренние и государственные гранты</li>
+      </ul></div>
+      <div class="acard"><h3 data-i18n="adm3h">КИМЭП (KIMEP University)</h3><ul>
+        <li data-i18n="adm3_1">Минимальный TOEFL: 46 баллов</li>
+        <li data-i18n="adm3_2">Кредитная система — гибкая нагрузка</li>
+        <li data-i18n="adm3_3">Внутренние программы финансовой поддержки</li>
+        <li data-i18n="adm3_4">Государственные гранты недоступны</li>
+        <li data-i18n="adm3_5">100% обучение на английском</li>
+      </ul></div>
+      <div class="acard"><h3 data-i18n="adm4h">Гранты и стипендии</h3><ul>
+        <li data-i18n="adm4_1">Государственный грант — по результатам ЕНТ</li>
+        <li data-i18n="adm4_2">Университетские стипендии за успеваемость</li>
+        <li data-i18n="adm4_3">Болашак — для обучения за рубежом</li>
+        <li data-i18n="adm4_4">Гранты от компаний и фондов</li>
+        <li data-i18n="adm4_5">Международные стипендиальные программы</li>
+      </ul></div>
     </div>
   </div>
 </section>
 
-<!-- CAREERS -->
 <section id="careers">
-  <div class="section-inner">
-    <h2 class="section-title">💼 Карьерные перспективы</h2>
-    <p class="section-sub">Куда идут выпускники МО из Казахстана</p>
-    <div class="careers-grid">
-      <div class="career-card"><div class="career-icon">🏛</div><div class="career-title">МИД Казахстана</div><div class="career-sub">Министерство иностранных дел РК</div></div>
-      <div class="career-card"><div class="career-icon">🌍</div><div class="career-title">ООН, ОБСЕ, ШОС</div><div class="career-sub">Штаб-квартиры международных организаций в Астане</div></div>
-      <div class="career-card"><div class="career-icon">🤝</div><div class="career-title">Дипломатические миссии</div><div class="career-sub">Посольства и консульства по всему миру</div></div>
-      <div class="career-card"><div class="career-icon">🛢</div><div class="career-title">Крупные компании</div><div class="career-sub">KazMunaiGas, Tengizchevroil, международные банки</div></div>
-      <div class="career-card"><div class="career-icon">📊</div><div class="career-title">Аналитические центры</div><div class="career-sub">Think tanks и НКО</div></div>
-      <div class="career-card"><div class="career-icon">🎓</div><div class="career-title">Академия и наука</div><div class="career-sub">Преподавание и исследования в вузах</div></div>
+  <div class="si">
+    <h2 class="sec-title" style="color:#fff" data-i18n="carTitle">💼 Карьерные перспективы</h2>
+    <p class="sec-sub" style="color:rgba(255,255,255,.8)" data-i18n="carSub">Куда идут выпускники МО из Казахстана</p>
+    <div class="cgrid">
+      <div class="ccard"><div class="cico">🏛</div><div class="ctit" data-i18n="car1t">МИД Казахстана</div><div class="csub" data-i18n="car1s">Министерство иностранных дел РК</div></div>
+      <div class="ccard"><div class="cico">🌍</div><div class="ctit" data-i18n="car2t">ООН, ОБСЕ, ШОС, ОДКБ, ЕАЭС</div><div class="csub" data-i18n="car2s">Штаб-квартиры в Астане и по всему миру</div></div>
+      <div class="ccard"><div class="cico">🤝</div><div class="ctit" data-i18n="car3t">Дипломатические миссии</div><div class="csub" data-i18n="car3s">Посольства и консульства</div></div>
+      <div class="ccard"><div class="cico">🛢</div><div class="ctit" data-i18n="car4t">Крупные компании</div><div class="csub" data-i18n="car4s">KazMunaiGas, Tengizchevroil, международные банки</div></div>
+      <div class="ccard"><div class="cico">📊</div><div class="ctit" data-i18n="car5t">Аналитические центры</div><div class="csub" data-i18n="car5s">Think tanks и НКО</div></div>
+      <div class="ccard"><div class="cico">🎓</div><div class="ctit" data-i18n="car6t">Академия и наука</div><div class="csub" data-i18n="car6s">Преподавание и исследования</div></div>
     </div>
   </div>
 </section>
 
-<!-- RECOMMENDATIONS -->
-<section id="recs" style="background: var(--gray-light);">
-  <div class="section-inner">
-    <h2 class="section-title">⭐ Рекомендации по цели</h2>
-    <p class="section-sub">Быстрый ориентир по карьерным направлениям</p>
-    <div class="recs-grid">
-      <div class="rec-card"><div class="rec-goal">Международная карьера (ООН, НКО, дипломатия)</div><div class="rec-uni">Назарбаев Университет</div></div>
-      <div class="rec-card"><div class="rec-goal">МО + редкие языки (востоковедение)</div><div class="rec-uni">КазУМОиМЯ им. Абылай хана</div></div>
-      <div class="rec-card"><div class="rec-goal">Государственная служба / МИД РК</div><div class="rec-uni">КазНУ, ЕНУ (Астана)</div></div>
-      <div class="rec-card"><div class="rec-goal">Бизнес + МО, англоязычная среда</div><div class="rec-uni">КИМЭП</div></div>
-      <div class="rec-card"><div class="rec-goal">Максимальная доступность + грант</div><div class="rec-uni">КазНУ, ЕНУ</div></div>
+<section id="recs">
+  <div class="si">
+    <h2 class="sec-title" data-i18n="recsTitle">⭐ Рекомендации по цели</h2>
+    <p class="sec-sub" data-i18n="recsSub">Быстрый ориентир по карьерным направлениям</p>
+    <div class="rgrid">
+      <div class="rcard2"><div class="rgoal" data-i18n="rec1g">Международная карьера (ООН, НКО, дипломатия)</div><div class="runi">Назарбаев Университет</div></div>
+      <div class="rcard2"><div class="rgoal" data-i18n="rec2g">МО + редкие языки (востоковедение)</div><div class="runi">КазУМОиМЯ им. Абылай хана</div></div>
+      <div class="rcard2"><div class="rgoal" data-i18n="rec3g">Государственная служба / МИД РК</div><div class="runi">КазНУ, ЕНУ (Астана)</div></div>
+      <div class="rcard2"><div class="rgoal" data-i18n="rec4g">Бизнес + МО, англоязычная среда</div><div class="runi">КИМЭП</div></div>
+      <div class="rcard2"><div class="rgoal" data-i18n="rec5g">Максимальная доступность + грант</div><div class="runi">КазНУ, ЕНУ, региональные вузы</div></div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <strong>МО в Казахстане</strong> — сравнительный анализ вузов<br>
-  <span style="margin-top:8px; display:block;">Источники: QS WUR · THE WUR 2024 · youth.kz · newtimes.kz · finratings.kz · официальные сайты вузов</span>
-  <span style="margin-top:4px; display:block; font-size:0.75rem;">Актуально по состоянию на июнь 2026 года. Стоимость обучения уточняйте на официальных сайтах.</span>
+  <strong data-i18n="siteTitle">МО в Казахстане</strong> — <span data-i18n="footerDesc">сравнительный анализ вузов</span><br>
+  <span style="margin-top:8px;display:block" data-i18n="footerSrc">Источники: QS WUR · THE WUR 2024 · youth.kz · newtimes.kz · finratings.kz · официальные сайты вузов</span>
+  <span style="margin-top:4px;display:block;font-size:.74rem" data-i18n="footerNote">Актуально по состоянию на июнь 2026 года. Стоимость обучения уточняйте на официальных сайтах.</span>
 </footer>
 
 <script>
-const UNIS = [
-  {
-    id: "kaznu",
-    name: "КазНУ им. аль-Фараби",
-    short: "КазНУ",
-    city: "Алматы",
-    type: "gov",
-    typeLabel: "Государственный",
-    founded: 1934,
-    languages: ["KZ", "RU", "EN"],
-    cost: "1 000 000 – 1 500 000 ₸",
-    costNote: "в год (платное)",
-    grant: true,
-    qs: "Топ-150 Азии (QS 2025)",
-    programs: ["6B03104 — бакалавриат", "7M03112 — магистратура"],
-    curriculum: ["Теория международных отношений","История дипломатии и внешняя политика РК","Международное право","Регионоведение (Центральная Азия, Евразия)","Иностранные языки (минимум 2)","Экономика и геополитика"],
-    pros: ["Старейший и самый известный вуз страны","Широкая сеть выпускников","Наличие бюджетных мест","Три языка обучения","86 международных партнёрств"],
-    cons: ["Инфраструктура уступает новым вузам","Высокая конкуренция за грантовые места"],
-    tags: ["МИД","Дипломатия","Государственная служба"],
-    website: "kaznu.kz",
-    goalMatch: ["diplomacy","gov","general"],
-    cityMatch: "almaty",
-    langMatch: ["kz_ru","en"],
-    budgetMatch: ["grant","low"],
-  },
-  {
-    id: "ablaikhan",
-    name: "КазУМОиМЯ им. Абылай хана",
-    short: "Ablai Khan",
-    city: "Алматы",
-    type: "gov",
-    typeLabel: "Гос. специализированный",
-    founded: 1941,
-    languages: ["KZ", "RU", "EN"],
-    cost: "Уточнять на сайте",
-    costNote: "есть гос. грант",
-    grant: true,
-    qs: "1201–1400 (QS WUR)",
-    programs: ["6B03101 — бакалавриат", "7M03111 — магистратура"],
-    curriculum: ["Международные отношения и дипломатия","Международные конфликты и безопасность","Востоковедение (Китай, Япония, арабский мир)","Мировые языки (широкий выбор редких языков)","Практика протокола и этикета"],
-    pros: ["Единственный специализированный вуз по МО и языкам в Казахстане","Редкие языки: восточные и европейские","Центр Конфуция, партнёрство с университетом Васэда (Япония)","Общежитие","Стипендия университета для отличников 3–4 курса"],
-    cons: ["Ниже в мировых рейтингах, чем КазНУ и НУ","Жалобы студентов на отдельных преподавателей и техперсонал","Организационные процессы требуют улучшений"],
-    tags: ["Востоковедение","Редкие языки","Дипломатия"],
-    website: "ablaikhan.kz",
-    goalMatch: ["diplomacy","languages","general"],
-    cityMatch: "almaty",
-    langMatch: ["kz_ru","en"],
-    budgetMatch: ["grant","low"],
-  },
-  {
-    id: "enu",
-    name: "ЕНУ им. Л.Н. Гумилева",
-    short: "ЕНУ",
-    city: "Астана",
-    type: "gov",
-    typeLabel: "Государственный",
-    founded: 1996,
-    languages: ["KZ", "RU", "EN"],
-    cost: "1 350 000 – 1 550 000 ₸",
-    costNote: "скидка 30% при ЕНТ от 100 баллов",
-    grant: true,
-    qs: "—",
-    programs: ["6B03102 — бакалавриат", "7M03102, 7M03107 — магистратура"],
-    curriculum: ["Теория и история МО","Геополитика и стратегические исследования","Международный протокол и этикет","Теория игр в международных отношениях","Управление в профессиональном взаимодействии"],
-    pros: ["Расположен в столице — близость к министерствам и госорганам","Развитая инфраструктура: 6 зданий, 7 общежитий","Model UN клуб с международными конференциями","Скидки за высокий балл ЕНТ и IELTS"],
-    cons: ["Ежегодное повышение стоимости ~10%","Точная стоимость 2025–2026 не опубликована"],
-    tags: ["Госслужба","МИД","Астана"],
-    website: "enu.kz",
-    goalMatch: ["gov","diplomacy","general"],
-    cityMatch: "astana",
-    langMatch: ["kz_ru","en"],
-    budgetMatch: ["grant","low"],
-  },
-  {
-    id: "nu",
-    name: "Назарбаев Университет",
-    short: "НУ / NU",
-    city: "Астана",
-    type: "auto",
-    typeLabel: "Автономный некоммерческий",
-    founded: 2010,
-    languages: ["EN"],
-    cost: "~7 260 000 ₸ ($15 000)",
-    costNote: "в год; гранты доступны",
-    grant: true,
-    qs: "Международные рейтинги",
-    programs: ["Политология и МО (School of Sciences and Humanities)"],
-    curriculum: ["Политология и теория МО","Евразийские исследования","Международная безопасность","Сравнительная политика","Экономика и антропология (liberal arts)"],
-    pros: ["Самый высокий академический уровень в Казахстане","100% английский язык — реальная международная подготовка","Современный кампус мирового класса","Академический обмен с зарубежными вузами","Международный преподавательский состав"],
-    cons: ["Самая высокая стоимость (~$15 000/год)","Нет обучения на русском/казахском","Высокие требования к английскому на входе","Молодой вуз — alumni-сеть меньше, чем у КазНУ"],
-    tags: ["ООН","НКО","Международная карьера"],
-    website: "nu.edu.kz",
-    goalMatch: ["international","ngo","diplomacy"],
-    cityMatch: "astana",
-    langMatch: ["en"],
-    budgetMatch: ["high"],
-  },
-  {
-    id: "kimep",
-    name: "Университет КИМЭП",
-    short: "KIMEP",
-    city: "Алматы",
-    type: "private",
-    typeLabel: "Частный некоммерческий",
-    founded: 1992,
-    languages: ["EN"],
-    cost: "~2 700 000 ₸ ($5 458)",
-    costNote: "в год (бакалавриат)",
-    grant: false,
-    qs: "Топ-1000 (QS WUR)",
-    programs: ["Бакалавриат: Political Science & IR", "Магистратура: Political Science & IR"],
-    curriculum: ["Международные отношения и политология","Американская кредитная система","Международные обменные программы","Деловая среда центра Алматы"],
-    pros: ["100% английский язык","Американская кредитная система — гибкость","Топ-1000 QS — международно признанный диплом","Обмен с зарубежными университетами","Центр Алматы — деловая среда"],
-    cons: ["Нет государственных грантов","Высокая стоимость для частного вуза","Меньше охват гуманитарных специальностей"],
-    tags: ["Бизнес","МО","Международные компании"],
-    website: "kimep.kz",
-    goalMatch: ["business","international"],
-    cityMatch: "almaty",
-    langMatch: ["en"],
-    budgetMatch: ["mid"],
-  }
+const T={
+ru:{
+  siteTitle:"МО в Казахстане",navQuiz:"Подбор",navUnis:"Вузы",navCompare:"Сравнение",navAdmission:"Поступление",navCareers:"Карьера",
+  heroTag:"Специальность «Международные отношения»",heroTitle:"Выбери свой университет<br>в Казахстане",
+  heroSub:"Сравнительный анализ ведущих вузов — рейтинги, стоимость, гранты и карьерные перспективы",
+  heroBtn1:"🎯 Подобрать вуз",heroBtn2:"Смотреть все вузы",
+  statUnis:"Университетов",statGrants:"С гос. грантом",statCities:"Городов",statCost:"Диапазон стоимости/год",
+  quizTitle:"🎯 Подбор университета",quizSub:"Ответь на 4 вопроса — получи персональную рекомендацию",
+  q1:"1. Какой город предпочитаешь?",q2:"2. На каком языке хочешь учиться?",q3:"3. Какова твоя карьерная цель?",q4:"4. Какой у тебя бюджет?",
+  oAlmaty:"Алматы",oAstana:"Астана",oOtherCity:"Другой регион",oAny:"Без разницы",
+  oKzRu:"Казахский или Русский",oEn:"Английский",
+  oDiplomacy:"Дипломатия / МИД",oGov:"Государственная служба",oIntl:"Международные организации (ООН, НКО)",oBiz:"Бизнес + МО",
+  oGrant:"Гос. грант / бюджетное место",oMid:"До $6 000/год (~2,7 млн ₸)",oHigh:"До $15 000/год (~7,2 млн ₸)",
+  resTitle:"✨ Рекомендуем тебе:",resRestart:"🔄 Пройти снова",
+  unisTitle:"🏛 Университеты",unisSub:"Нажми на карточку для подробной информации",
+  filterAll:"Все города",filterAlmaty:"Алматы",filterAstana:"Астана",filterOther:"Регионы",
+  cmpTitle:"⚖️ Сравнительная таблица",cmpSub:"Все вузы по ключевым параметрам. Нажми на строку для деталей.",
+  thName:"Университет",thCity:"Город",thLang:"Языки",thCost:"Стоимость/год",thGrant:"Гос. грант",thQs:"QS",
+  admTitle:"📋 Условия поступления",admSub:"ЕНТ, документы, сроки и гранты",
+  adm1h:"Гос. вузы (КазНУ, Ablai Khan, ЕНУ и региональные)",
+  adm1_1:"ЕНТ: Иностранный язык + Всемирная история",adm1_2:"Подача документов через egov.kz",
+  adm1_3:"Гос. грант полностью покрывает обучение",adm1_4:"Зачисление на грант — до 25 августа",adm1_5:"Коды: 6B03101 / 6B03102 / 6B03104",
+  adm2h:"Назарбаев Университет (НУ)",adm2_1:"ЕНТ от 85 баллов (английский)",adm2_2:"Обязательно IELTS или NUET",
+  adm2_3:"Одинаковые требования для всех",adm2_4:"100% обучение на английском",adm2_5:"Доступны гранты",
+  adm3h:"КИМЭП",adm3_1:"Минимальный TOEFL: 46",adm3_2:"Кредитная система",adm3_3:"Внутренняя финпомощь",
+  adm3_4:"Гос. гранты недоступны",adm3_5:"100% английский",
+  adm4h:"Гранты и стипендии",adm4_1:"Гос. грант — по результатам ЕНТ",adm4_2:"Стипендии за успеваемость",
+  adm4_3:"Болашак — для учёбы за рубежом",adm4_4:"Корпоративные гранты",adm4_5:"Международные стипендии",
+  carTitle:"💼 Карьерные перспективы",carSub:"Куда идут выпускники МО из Казахстана",
+  car1t:"МИД Казахстана",car1s:"Министерство иностранных дел РК",
+  car2t:"ООН, ОБСЕ, ШОС, ОДКБ, ЕАЭС",car2s:"Штаб-квартиры в Астане и по всему миру",
+  car3t:"Дипломатические миссии",car3s:"Посольства и консульства",
+  car4t:"Крупные компании",car4s:"KazMunaiGas, Tengizchevroil, международные банки",
+  car5t:"Аналитические центры",car5s:"Think tanks и НКО",
+  car6t:"Академия и наука",car6s:"Преподавание и исследования",
+  recsTitle:"⭐ Рекомендации по цели",recsSub:"Быстрый ориентир по карьерным направлениям",
+  rec1g:"Международная карьера (ООН, НКО, дипломатия)",rec2g:"МО + редкие языки (востоковедение)",
+  rec3g:"Государственная служба / МИД РК",rec4g:"Бизнес + МО, англоязычная среда",rec5g:"Максимальная доступность + грант",
+  footerDesc:"сравнительный анализ вузов",
+  footerSrc:"Источники: QS WUR · THE WUR 2024 · youth.kz · newtimes.kz · finratings.kz · официальные сайты вузов",
+  footerNote:"Актуально по состоянию на июнь 2026 года. Стоимость обучения уточняйте на официальных сайтах.",
+  mFounded:"Основан",mLang:"Языки",mCost:"Стоимость/год",mGrant:"Гос. грант",mQs:"QS рейтинг",
+  mPrograms:"Программы",mCurriculum:"Учебная программа",mPros:"Плюсы",mCons:"Минусы",
+  grantY:"✅ Есть",grantN:"❌ Нет",detailBtn:"Подробнее →",
+},
+kz:{
+  siteTitle:"ХҚ Қазақстанда",navQuiz:"Іздеу",navUnis:"Университеттер",navCompare:"Салыстыру",navAdmission:"Түсу",navCareers:"Мансап",
+  heroTag:"«Халықаралық қатынастар» мамандығы",heroTitle:"Қазақстандағы<br>университетіңді таңда",
+  heroSub:"Жетекші жоғары оқу орындарын салыстырмалы талдау — рейтингтер, оқу ақысы, гранттар және мансап мүмкіндіктері",
+  heroBtn1:"🎯 Университет таңдау",heroBtn2:"Барлық университеттер",
+  statUnis:"Университет",statGrants:"Мемлекеттік грантпен",statCities:"Қала",statCost:"Жылдық оқу ақысы",
+  quizTitle:"🎯 Университет іздеу",quizSub:"4 сұраққа жауап бер — жеке ұсыныс ал",
+  q1:"1. Қай қаланы жөн көресің?",q2:"2. Қай тілде оқығың келеді?",q3:"3. Мансаптық мақсатың қандай?",q4:"4. Оқу бюджетің қандай?",
+  oAlmaty:"Алматы",oAstana:"Астана",oOtherCity:"Өзге өңір",oAny:"Маңызды емес",
+  oKzRu:"Қазақша немесе орысша",oEn:"Ағылшынша",
+  oDiplomacy:"Дипломатия / СІМ",oGov:"Мемлекеттік қызмет",oIntl:"Халықаралық ұйымдар (БҰҰ, ҮЕҰ)",oBiz:"Бизнес + ХҚ",
+  oGrant:"Мемлекеттік грант",oMid:"$6 000/жылға дейін",oHigh:"$15 000/жылға дейін",
+  resTitle:"✨ Ұсынысымыз:",resRestart:"🔄 Қайта өту",
+  unisTitle:"🏛 Университеттер",unisSub:"Толық ақпарат үшін картаны басыңыз",
+  filterAll:"Барлық қалалар",filterAlmaty:"Алматы",filterAstana:"Астана",filterOther:"Өңірлер",
+  cmpTitle:"⚖️ Салыстырмалы кесте",cmpSub:"Барлық университеттер негізгі параметрлер бойынша.",
+  thName:"Университет",thCity:"Қала",thLang:"Тілдер",thCost:"Жылдық ақы",thGrant:"Мемл. грант",thQs:"QS",
+  admTitle:"📋 Түсу шарттары",admSub:"ҰБТ, құжаттар, мерзімдер және гранттар",
+  adm1h:"Мемлекеттік университеттер",adm1_1:"ҰБТ: Шетел тілі + Дүниежүзілік тарих",adm1_2:"Егов.кз арқылы тапсыру",
+  adm1_3:"Мемлекеттік грант оқу ақысын толық жабады",adm1_4:"Грантқа қабылдау — 25 тамызға дейін",adm1_5:"Бағдарлама кодтары: 6B03101 / 6B03102 / 6B03104",
+  adm2h:"Назарбаев Университеті (НУ)",adm2_1:"ҰБТ кемінде 85 балл",adm2_2:"IELTS немесе NUET міндетті",
+  adm2_3:"Барлығына бірдей талаптар",adm2_4:"100% ағылшын тілінде",adm2_5:"Гранттар қолжетімді",
+  adm3h:"КИМЭП",adm3_1:"TOEFL ең төменгі балы: 46",adm3_2:"Кредиттік жүйе",adm3_3:"Ішкі қаржылық қолдау",
+  adm3_4:"Мемлекеттік гранттар жоқ",adm3_5:"100% ағылшын тілінде",
+  adm4h:"Гранттар мен стипендиялар",adm4_1:"Мемлекеттік грант — ҰБТ бойынша",adm4_2:"Үлгерім стипендиялары",
+  adm4_3:"Болашақ — шетелде оқуға",adm4_4:"Корпоративтік гранттар",adm4_5:"Халықаралық стипендиялар",
+  carTitle:"💼 Мансап мүмкіндіктері",carSub:"Қазақстандық ХҚ түлектері қайда жұмыс істейді",
+  car1t:"Қазақстан СІМ",car1s:"Сыртқы істер министрлігі",
+  car2t:"БҰҰ, ЕҚЫҰ, ШЫҰ, ҰҚШҰ, ЕАЭО",car2s:"Астана мен әлем бойынша штаб-пәтерлер",
+  car3t:"Дипломатиялық өкілдіктер",car3s:"Елшіліктер мен консулдықтар",
+  car4t:"Ірі компаниялар",car4s:"ҚазМұнайГаз, Tengizchevroil, халықаралық банктер",
+  car5t:"Аналитикалық орталықтар",car5s:"Think tanks және ҮЕҰ",
+  car6t:"Академия және ғылым",car6s:"Оқыту және зерттеу",
+  recsTitle:"⭐ Мақсат бойынша ұсыныстар",recsSub:"Мансаптық бағыт бойынша жылдам бағдар",
+  rec1g:"Халықаралық мансап (БҰҰ, ҮЕҰ, дипломатия)",rec2g:"ХҚ + сирек тілдер (шығыстану)",
+  rec3g:"Мемлекеттік қызмет / ҚР СІМ",rec4g:"Бизнес + ХҚ, ағылшын тілді орта",rec5g:"Максималды қолжетімділік + грант",
+  footerDesc:"университеттерді салыстырмалы талдау",
+  footerSrc:"Дереккөздер: QS WUR · THE WUR 2024 · youth.kz · newtimes.kz · finratings.kz · ресми сайттар",
+  footerNote:"2026 жылдың маусымы бойынша өзекті. Оқу ақысын ресми сайттардан нақтылаңыз.",
+  mFounded:"Негізделген",mLang:"Тілдер",mCost:"Жылдық ақы",mGrant:"Мемл. грант",mQs:"QS рейтинг",
+  mPrograms:"Бағдарламалар",mCurriculum:"Оқу бағдарламасы",mPros:"Артықшылықтары",mCons:"Кемшіліктері",
+  grantY:"✅ Бар",grantN:"❌ Жоқ",detailBtn:"Толығырақ →",
+},
+en:{
+  siteTitle:"IR in Kazakhstan",navQuiz:"Find University",navUnis:"Universities",navCompare:"Compare",navAdmission:"Admission",navCareers:"Careers",
+  heroTag:"International Relations Degree",heroTitle:"Find Your University<br>in Kazakhstan",
+  heroSub:"Comparative analysis of leading universities — rankings, tuition, grants and career prospects",
+  heroBtn1:"🎯 Find My University",heroBtn2:"Browse All Universities",
+  statUnis:"Universities",statGrants:"With State Grant",statCities:"Cities",statCost:"Tuition range/year",
+  quizTitle:"🎯 University Finder",quizSub:"Answer 4 questions to get a personalized recommendation",
+  q1:"1. Which city do you prefer?",q2:"2. What language do you want to study in?",q3:"3. What is your career goal?",q4:"4. What is your budget?",
+  oAlmaty:"Almaty",oAstana:"Astana",oOtherCity:"Other region",oAny:"Doesn't matter",
+  oKzRu:"Kazakh or Russian",oEn:"English",
+  oDiplomacy:"Diplomacy / MFA",oGov:"Civil Service",oIntl:"International Organizations (UN, NGO)",oBiz:"Business + IR",
+  oGrant:"State Grant / Scholarship",oMid:"Up to $6,000/year",oHigh:"Up to $15,000/year",
+  resTitle:"✨ Our Recommendations:",resRestart:"🔄 Start Over",
+  unisTitle:"🏛 Universities",unisSub:"Click a card for full details",
+  filterAll:"All Cities",filterAlmaty:"Almaty",filterAstana:"Astana",filterOther:"Regions",
+  cmpTitle:"⚖️ Comparison Table",cmpSub:"All universities by key parameters. Click a row for details.",
+  thName:"University",thCity:"City",thLang:"Languages",thCost:"Tuition/year",thGrant:"State Grant",thQs:"QS",
+  admTitle:"📋 Admission Requirements",admSub:"UNT exam, documents, deadlines and grants",
+  adm1h:"State Universities (KazNU, Ablai Khan, ENU and regional)",
+  adm1_1:"UNT: Foreign Language + World History",adm1_2:"Apply via egov.kz",
+  adm1_3:"State grant covers full tuition",adm1_4:"Grant enrollment by August 25",adm1_5:"Codes: 6B03101 / 6B03102 / 6B03104",
+  adm2h:"Nazarbayev University (NU)",adm2_1:"UNT min. 85 (English)",adm2_2:"IELTS or NUET required",
+  adm2_3:"Same requirements for all",adm2_4:"100% English instruction",adm2_5:"Grants available",
+  adm3h:"KIMEP University",adm3_1:"Min TOEFL: 46",adm3_2:"Credit system — flexible",adm3_3:"Internal financial aid",
+  adm3_4:"No state grants (private)",adm3_5:"100% English instruction",
+  adm4h:"Grants & Scholarships",adm4_1:"State grant — based on UNT",adm4_2:"Merit-based scholarships",
+  adm4_3:"Bolashak — studying abroad",adm4_4:"Corporate grants",adm4_5:"International scholarships",
+  carTitle:"💼 Career Prospects",carSub:"Where IR graduates from Kazakhstan work",
+  car1t:"Ministry of Foreign Affairs",car1s:"MFA of Kazakhstan",
+  car2t:"UN, OSCE, SCO, CSTO, EAEU",car2s:"Headquartered in Astana and worldwide",
+  car3t:"Diplomatic Missions",car3s:"Embassies and consulates",
+  car4t:"Major Corporations",car4s:"KazMunaiGas, Tengizchevroil, international banks",
+  car5t:"Think Tanks & NGOs",car5s:"Analytical centers and civil society",
+  car6t:"Academia & Research",car6s:"Teaching and academic research",
+  recsTitle:"⭐ Recommendations by Goal",recsSub:"Quick guide by career direction",
+  rec1g:"International career (UN, NGO, diplomacy)",rec2g:"IR + rare languages (oriental studies)",
+  rec3g:"Civil service / MFA Kazakhstan",rec4g:"Business + IR, English environment",rec5g:"Maximum accessibility + state grant",
+  footerDesc:"comparative university analysis",
+  footerSrc:"Sources: QS WUR · THE WUR 2024 · youth.kz · newtimes.kz · finratings.kz · official websites",
+  footerNote:"Current as of June 2026. Verify tuition on official university websites.",
+  mFounded:"Founded",mLang:"Languages",mCost:"Tuition/year",mGrant:"State Grant",mQs:"QS Ranking",
+  mPrograms:"Programs",mCurriculum:"Curriculum",mPros:"Pros",mCons:"Cons",
+  grantY:"✅ Available",grantN:"❌ Not available",detailBtn:"Details →",
+}};
+
+const UNIS=[
+  {id:"kaznu",name:"КазНУ им. аль-Фараби",short:"КазНУ",city:"Алматы",cityKey:"almaty",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1934,langs:["KZ","RU","EN"],cost:"1 000 000 – 1 500 000 ₸",grant:true,qs:"Топ-150 Азии (QS 2025)",programs:["6B03104 — бакалавриат","7M03112 — магистратура"],curriculum:["Теория международных отношений","История дипломатии и внешняя политика РК","Международное право","Регионоведение (Центральная Азия, Евразия)","Иностранные языки (минимум 2)","Экономика и геополитика"],pros:["Старейший и самый известный вуз страны","Широкая сеть выпускников","Три языка обучения","86 международных партнёрств","Топ-150 университетов Азии (QS 2025)"],cons:["Инфраструктура уступает новым вузам","Высокая конкуренция за грантовые места"],tags:["МИД","Дипломатия","Госслужба"],website:"kaznu.kz",goalMatch:["diplomacy","gov","general"],langMatch:["kz_ru","en"],budgetMatch:["grant","low"]},
+  {id:"ablaikhan",name:"КазУМОиМЯ им. Абылай хана",short:"Ablai Khan",city:"Алматы",cityKey:"almaty",type:"gov",typeRu:"Гос. специализированный",typeKz:"Мемлекеттік мамандандырылған",typeEn:"State Specialized",founded:1941,langs:["KZ","RU","EN"],cost:"Уточнять на сайте",grant:true,qs:"1201–1400 (QS WUR)",programs:["6B03101 — бакалавриат","7M03111 — магистратура"],curriculum:["Международные отношения и дипломатия","Международные конфликты и безопасность","Востоковедение (Китай, Япония, арабский мир)","Мировые языки (широкий выбор редких языков)","Практика протокола и этикета"],pros:["Единственный специализированный вуз по МО и языкам","Редкие языки: восточные и европейские","Центр Конфуция, партнёрство с ун-том Васэда (Япония)","Общежитие","Стипендия для отличников 3–4 курса"],cons:["Ниже в мировых рейтингах, чем КазНУ и НУ","Жалобы на отдельных преподавателей","Организационные процессы требуют улучшений"],tags:["Востоковедение","Редкие языки","Дипломатия"],website:"ablaikhan.kz",goalMatch:["diplomacy","languages","general"],langMatch:["kz_ru","en"],budgetMatch:["grant","low"]},
+  {id:"enu",name:"ЕНУ им. Л.Н. Гумилева",short:"ЕНУ",city:"Астана",cityKey:"astana",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1996,langs:["KZ","RU","EN"],cost:"1 350 000 – 1 550 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат","7M03102, 7M03107 — магистратура"],curriculum:["Теория и история МО","Геополитика и стратегические исследования","Международный протокол и этикет","Теория игр в МО","Управление в профессиональном взаимодействии"],pros:["Столица — близость к министерствам и госорганам","Развитая инфраструктура: 6 зданий, 7 общежитий","Model UN клуб","Скидки за высокий ЕНТ и IELTS"],cons:["Ежегодное повышение стоимости ~10%","Точная стоимость 2025–2026 не опубликована"],tags:["Госслужба","МИД","Астана"],website:"enu.kz",goalMatch:["gov","diplomacy","general"],langMatch:["kz_ru","en"],budgetMatch:["grant","low"]},
+  {id:"nu",name:"Назарбаев Университет",short:"НУ / NU",city:"Астана",cityKey:"astana",type:"auto",typeRu:"Автономный некоммерческий",typeKz:"Дербес коммерциялық емес",typeEn:"Autonomous Non-profit",founded:2010,langs:["EN"],cost:"~7 260 000 ₸ ($15 000)",grant:true,qs:"Международные рейтинги",programs:["Политология и МО (SSH)"],curriculum:["Политология и теория МО","Евразийские исследования","Международная безопасность","Сравнительная политика","Экономика и антропология (liberal arts)"],pros:["Самый высокий академический уровень в Казахстане","100% английский — реальная международная подготовка","Современный кампус мирового класса","Академический обмен с ведущими зарубежными вузами","Международный преподавательский состав"],cons:["Самая высокая стоимость (~$15 000/год)","Нет обучения на казахском/русском","Высокие требования к английскому","Молодой вуз — alumni-сеть меньше"],tags:["ООН","НКО","Международная карьера"],website:"nu.edu.kz",goalMatch:["international","ngo","diplomacy"],langMatch:["en"],budgetMatch:["high"]},
+  {id:"kimep",name:"Университет КИМЭП",short:"KIMEP",city:"Алматы",cityKey:"almaty",type:"prv",typeRu:"Частный некоммерческий",typeKz:"Жеке коммерциялық емес",typeEn:"Private Non-profit",founded:1992,langs:["EN"],cost:"~2 700 000 ₸ ($5 458)",grant:false,qs:"Топ-1000 (QS WUR)",programs:["Бакалавриат: Political Science & IR","Магистратура: Political Science & IR"],curriculum:["Международные отношения и политология","Американская кредитная система","Международные обменные программы","Деловая среда центра Алматы"],pros:["100% английский язык","Американская кредитная система — гибкость","Топ-1000 QS — международно признанный диплом","Обмен с зарубежными университетами","Деловой центр Алматы"],cons:["Нет государственных грантов","Высокая стоимость для частного вуза","Меньше охват гуманитарных специальностей"],tags:["Бизнес","МО","Международные компании"],website:"kimep.kz",goalMatch:["business","international"],langMatch:["en"],budgetMatch:["mid"]},
+  {id:"kazguu",name:"Университет КАЗГЮУ им. М.С. Нарикбаева",short:"КАЗГЮУ",city:"Астана",cityKey:"astana",type:"prv",typeRu:"Частный",typeKz:"Жеке",typeEn:"Private University",founded:1994,langs:["KZ","RU","EN"],cost:"~1 500 000 – 2 000 000 ₸",grant:true,qs:"—",programs:["6B03101 — бакалавриат (Политология и МО)"],curriculum:["Международное право и дипломатия","Политология и государственное управление","Сравнительная политика","Право международных организаций","Деловая коммуникация"],pros:["Сильная юридическая база","Современный кампус в Астане","Партнёрства с зарубежными университетами","Три языка обучения"],cons:["Не входит в мировые рейтинги","Юридическая направленность может не подойти всем"],tags:["Право","МО","Государственное управление"],website:"kazguu.kz",goalMatch:["gov","diplomacy"],langMatch:["kz_ru","en"],budgetMatch:["grant","mid"]},
+  {id:"kargu",name:"КарУ им. Е.А. Букетова",short:"КарУ",city:"Қарағанды",cityKey:"other",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1972,langs:["KZ","RU"],cost:"~900 000 – 1 200 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат"],curriculum:["Теория и история МО","Геополитика","Внешняя политика Казахстана","Международное право","Казахский и русский как языки дипломатии"],pros:["Наличие бюджетных мест","Доступная стоимость","Крупнейший вуз Центрального Казахстана","Развитая студенческая жизнь"],cons:["Не входит в мировые рейтинги","Ограниченные международные партнёрства"],tags:["Госслужба","МО","Регион"],website:"ksu.kz",goalMatch:["gov","general"],langMatch:["kz_ru"],budgetMatch:["grant","low"]},
+  {id:"ukgu",name:"ЮКУ им. М. Ауэзова",short:"ЮКУ",city:"Шымкент",cityKey:"other",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1943,langs:["KZ","RU"],cost:"~900 000 – 1 200 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат"],curriculum:["Международные отношения","История дипломатии","Регионоведение (Центральная Азия)","Международное право","Иностранный язык"],pros:["Крупнейший вуз юга Казахстана","Бюджетные места","Близость к Центральноазиатскому региону","Доступная стоимость"],cons:["Не входит в мировые рейтинги","Ограниченные международные партнёрства"],tags:["Госслужба","МО","Центральная Азия"],website:"auezov.kz",goalMatch:["gov","general"],langMatch:["kz_ru"],budgetMatch:["grant","low"]},
+  {id:"tarsu",name:"ТарРУ им. М.Х. Дулати",short:"ТарРУ",city:"Тараз",cityKey:"other",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1998,langs:["KZ","RU"],cost:"~850 000 – 1 100 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат"],curriculum:["Международные отношения","Внешняя политика РК","Регионоведение","Международное право","История"],pros:["Наличие бюджетных мест","Невысокая стоимость","Расположен на юге страны"],cons:["Не входит в мировые рейтинги","Небольшой выбор специализаций"],tags:["Госслужба","МО","Регион"],website:"tarsu.kz",goalMatch:["gov","general"],langMatch:["kz_ru"],budgetMatch:["grant","low"]},
+  {id:"vku",name:"ВКУ им. С. Аманжолова",short:"ВКУ",city:"Өскемен",cityKey:"other",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1952,langs:["KZ","RU"],cost:"~850 000 – 1 100 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат"],curriculum:["Международные отношения","Геополитика","Внешняя политика и дипломатия","Регионоведение","Иностранный язык"],pros:["Бюджетные места","Доступная стоимость","Крупнейший вуз Восточного Казахстана"],cons:["Не входит в мировые рейтинги","Ограниченные ресурсы для МО"],tags:["Госслужба","МО","Регион"],website:"vku.edu.kz",goalMatch:["gov","general"],langMatch:["kz_ru"],budgetMatch:["grant","low"]},
+  {id:"aru",name:"АРУ им. К. Жубанова",short:"АРУ",city:"Ақтөбе",cityKey:"other",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1966,langs:["KZ","RU"],cost:"~800 000 – 1 050 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат"],curriculum:["Международные отношения","История дипломатии","Регионоведение","Иностранный язык","Политология"],pros:["Бюджетные места","Доступная стоимость","Вуз с историей с 1966 года"],cons:["Не входит в мировые рейтинги","Ограниченные международные связи"],tags:["Госслужба","МО","Регион"],website:"aru.kz",goalMatch:["gov","general"],langMatch:["kz_ru"],budgetMatch:["grant","low"]},
+  {id:"kgu",name:"Ш. Уәлиханов атындағы Көкшетау университеті",short:"КУ Уәлиханов",city:"Көкшетау",cityKey:"other",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1962,langs:["KZ","RU"],cost:"~800 000 – 1 050 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат"],curriculum:["Международные отношения","Регионоведение","Дипломатия","Иностранный язык","История"],pros:["Бюджетные места","Доступная стоимость","Северный Казахстан"],cons:["Не входит в мировые рейтинги","Небольшой кампус"],tags:["Госслужба","МО","Регион"],website:"ualikhanov.kz",goalMatch:["gov","general"],langMatch:["kz_ru"],budgetMatch:["grant","low"]},
+  {id:"asu",name:"Х. Досмұхамедов атындағы Атырау университеті",short:"АтУ",city:"Атырау",cityKey:"other",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1999,langs:["KZ","RU"],cost:"~800 000 – 1 000 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат"],curriculum:["Международные отношения","Дипломатия и консульская служба","Региональная геополитика (Каспийский регион)","Иностранный язык","Международное право"],pros:["Бюджетные места","Близость к нефтяной отрасли Каспийского региона","Региональный центр западного Казахстана"],cons:["Не входит в мировые рейтинги","Ограниченные международные партнёрства"],tags:["Госслужба","МО","Каспийский регион"],website:"asu.edu.kz",goalMatch:["gov","general"],langMatch:["kz_ru"],budgetMatch:["grant","low"]},
+  {id:"zkgu",name:"ЗКУ им. М. Утемисова",short:"ЗКУ",city:"Орал",cityKey:"other",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1932,langs:["KZ","RU"],cost:"~800 000 – 1 000 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат"],curriculum:["Международные отношения","История дипломатии","Регионоведение","Иностранный язык","Политология"],pros:["Один из старейших вузов Казахстана (1932)","Бюджетные места","Доступная стоимость"],cons:["Не входит в мировые рейтинги","Ограниченный выбор специализаций"],tags:["Госслужба","МО","Регион"],website:"zkgu.kz",goalMatch:["gov","general"],langMatch:["kz_ru"],budgetMatch:["grant","low"]},
+  {id:"semgu",name:"Семей университеті Шакарим атындағы",short:"Шакарим",city:"Семей",cityKey:"other",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1996,langs:["KZ","RU"],cost:"~800 000 – 1 050 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат"],curriculum:["Международные отношения","Геополитика","Дипломатия","Регионоведение","Иностранный язык"],pros:["Бюджетные места","Доступная стоимость","Историческое значение города"],cons:["Не входит в мировые рейтинги","Ограниченные международные связи"],tags:["Госслужба","МО","Регион"],website:"semgu.kz",goalMatch:["gov","general"],langMatch:["kz_ru"],budgetMatch:["grant","low"]},
+  {id:"pkpu",name:"ПГУ им. С. Торайгырова (Павлодар)",short:"ПГУ",city:"Павлодар",cityKey:"other",type:"gov",typeRu:"Государственный",typeKz:"Мемлекеттік",typeEn:"State University",founded:1960,langs:["KZ","RU"],cost:"~800 000 – 1 050 000 ₸",grant:true,qs:"—",programs:["6B03102 — бакалавриат"],curriculum:["Международные отношения","История дипломатии","Регионоведение","Иностранный язык","Политология"],pros:["Бюджетные места","Доступная стоимость","Крупный вуз Северного Казахстана"],cons:["Не входит в мировые рейтинги","Ограниченный выбор специализаций по МО"],tags:["Госслужба","МО","Регион"],website:"psu.kz",goalMatch:["gov","general"],langMatch:["kz_ru"],budgetMatch:["grant","low"]},
+  {id:"uib",name:"Университет международного бизнеса (UIB)",short:"UIB",city:"Алматы",cityKey:"almaty",type:"prv",typeRu:"Частный",typeKz:"Жеке",typeEn:"Private University",founded:2003,langs:["KZ","RU","EN"],cost:"~1 500 000 – 2 000 000 ₸",grant:false,qs:"—",programs:["Бакалавриат: Международные отношения и бизнес"],curriculum:["Международные отношения","Международный бизнес","Дипломатия и протокол","Иностранные языки (3 языка)","Право и экономика"],pros:["Сочетание МО и бизнес-образования","Три языка обучения","Деловая среда Алматы","Гибкий учебный план"],cons:["Государственные гранты недоступны","Не входит в мировые рейтинги","Узкая специализация"],tags:["Бизнес","МО","Алматы"],website:"uib.kz",goalMatch:["business","international"],langMatch:["kz_ru","en"],budgetMatch:["mid"]},
 ];
 
-/* --- QUIZ --- */
-let quizAnswers = {};
-let quizStep = 0;
+let lang='ru',cityFilter='all',qAnswers={},qStep=0;
 
-function quizAnswer(key, val) {
-  quizAnswers[key] = val;
-  const steps = document.querySelectorAll('.quiz-step');
-  steps[quizStep].classList.remove('active');
-  quizStep++;
-  updateProgress();
-  if (quizStep < steps.length) {
-    steps[quizStep].classList.add('active');
-  } else {
-    showQuizResult();
-  }
+function t(k){return T[lang][k]||T.ru[k]||k;}
+
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.trim()==={ru:'РУ',kz:'ҚАЗ',en:'EN'}[l]));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(T[l][k]!==undefined)el.innerHTML=T[l][k];});
+  renderFilter();renderCards();renderTable();
 }
 
-function updateProgress() {
-  const dots = document.querySelectorAll('#quizProgress span');
-  dots.forEach((d, i) => d.classList.toggle('done', i < quizStep));
+const CITY_KEYS=['all','almaty','astana','other'];
+const CITY_I18N={all:'filterAll',almaty:'filterAlmaty',astana:'filterAstana',other:'filterOther'};
+
+function renderFilter(){
+  document.getElementById('cityFilter').innerHTML=CITY_KEYS.map(c=>`<button class="fb${cityFilter===c?' active':''}" onclick="setCity('${c}')">${t(CITY_I18N[c])}</button>`).join('');
 }
 
-function scoreUnis() {
-  return UNIS.map(u => {
-    let score = 0;
-    const city = quizAnswers.city;
-    if (city === 'any' || u.cityMatch === city) score += 2;
+function setCity(c){cityFilter=c;renderFilter();renderCards();}
 
-    const lang = quizAnswers.language;
-    if (lang === 'any') score += 2;
-    else if (u.langMatch.includes(lang)) score += 2;
+function typeLabel(u){return {ru:u.typeRu,kz:u.typeKz,en:u.typeEn}[lang]||u.typeRu;}
+function badgeCls(tp){return{gov:'bg-gov',auto:'bg-auto',prv:'bg-prv'}[tp]||'bg-gov';}
 
-    const goal = quizAnswers.goal;
-    if (goal && u.goalMatch.includes(goal)) score += 3;
-
-    const budget = quizAnswers.budget;
-    if (budget === 'grant' && !u.grant) score -= 5;
-    else if (u.budgetMatch.includes(budget)) score += 2;
-    else if (budget === 'high') score += 1;
-
-    return { score, u };
-  }).sort((a, b) => b.score - a.score);
-}
-
-function showQuizResult() {
-  const scored = scoreUnis();
-  const top = scored.slice(0, 2);
-  const medals = ['🥇', '🥈'];
-
-  const html = top.map((item, i) => `
-    <div class="result-card ${i === 0 ? 'top' : ''}" onclick="openModal('${item.u.id}')" style="cursor:pointer;">
-      <div class="result-medal">${medals[i]}</div>
-      <div>
-        <div class="result-name">${item.u.name}</div>
-        <div class="result-sub">${item.u.city} · ${item.u.cost} · Грант: ${item.u.grant ? '✅' : '❌'}</div>
-        <div class="result-sub" style="margin-top:4px;">${item.u.tags.join(' · ')}</div>
+function renderCards(){
+  const list=UNIS.filter(u=>cityFilter==='all'||u.cityKey===cityFilter);
+  document.getElementById('uniGrid').innerHTML=list.map(u=>`
+    <div class="ucard" onclick="openM('${u.id}')">
+      <div class="ucard-top">
+        <div><div class="uname">${u.name}</div><div class="ucity">📍 ${u.city} · ${u.founded}</div></div>
+        <span class="ubadge ${badgeCls(u.type)}">${typeLabel(u)}</span>
       </div>
-    </div>
-  `).join('');
-
-  document.getElementById('resultCards').innerHTML = html;
-  document.getElementById('quizResult').classList.add('active');
-}
-
-function quizRestart() {
-  quizAnswers = {};
-  quizStep = 0;
-  document.getElementById('quizResult').classList.remove('active');
-  const steps = document.querySelectorAll('.quiz-step');
-  steps.forEach((s, i) => s.classList.toggle('active', i === 0));
-  updateProgress();
-}
-
-/* --- UNI CARDS --- */
-function badgeClass(type) {
-  return type === 'gov' ? 'badge-gov' : type === 'auto' ? 'badge-auto' : 'badge-private';
-}
-
-function renderCards() {
-  const grid = document.getElementById('uniGrid');
-  grid.innerHTML = UNIS.map(u => `
-    <div class="uni-card" onclick="openModal('${u.id}')">
-      <div class="uni-card-header">
-        <div>
-          <div class="uni-name">${u.name}</div>
-          <div class="uni-city">📍 ${u.city} · Основан ${u.founded}</div>
-        </div>
-        <span class="uni-badge ${badgeClass(u.type)}">${u.typeLabel}</span>
+      <div class="ufacts">
+        <div class="ufact"><span class="fi">🌐</span>${u.langs.join(' / ')}</div>
+        <div class="ufact"><span class="fi">💰</span>${u.cost}</div>
+        <div class="ufact"><span class="fi">📊</span>QS: ${u.qs}</div>
       </div>
-      <div class="uni-facts">
-        <div class="uni-fact"><span class="uni-fact-icon">🌐</span><span>${u.languages.join(' / ')}</span></div>
-        <div class="uni-fact"><span class="uni-fact-icon">💰</span><span>${u.cost}</span></div>
-        <div class="uni-fact"><span class="uni-fact-icon">📊</span><span>QS: ${u.qs}</span></div>
+      <div class="utags">${u.tags.map(tg=>`<span class="utag">${tg}</span>`).join('')}</div>
+      <div class="ufoot">
+        <span class="${u.grant?'gy':'gn'}">${u.grant?t('grantY'):t('grantN')}</span>
+        <button class="dbtn">${t('detailBtn')}</button>
       </div>
-      <div class="uni-tags">${u.tags.map(t => `<span class="uni-tag">${t}</span>`).join('')}</div>
-      <div class="uni-card-footer">
-        <span class="${u.grant ? 'grant-yes' : 'grant-no'}">${u.grant ? '✅ Гос. грант есть' : '❌ Гос. грант недоступен'}</span>
-        <button class="uni-detail-btn">Подробнее →</button>
-      </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
-/* --- MODAL --- */
-function openModal(id) {
-  const u = UNIS.find(x => x.id === id);
-  if (!u) return;
-
-  document.getElementById('modalContent').innerHTML = `
-    <div class="modal-title">${u.name}</div>
-    <div class="modal-city">📍 ${u.city} · ${u.typeLabel} · Основан ${u.founded}</div>
-    <div class="modal-facts">
-      <div class="modal-fact"><div class="modal-fact-label">Языки обучения</div><div class="modal-fact-val">${u.languages.join(' / ')}</div></div>
-      <div class="modal-fact"><div class="modal-fact-label">Стоимость/год</div><div class="modal-fact-val">${u.cost}</div></div>
-      <div class="modal-fact"><div class="modal-fact-label">Гос. грант</div><div class="modal-fact-val" style="color:${u.grant ? '#16a34a' : '#dc2626'}">${u.grant ? '✅ Есть' : '❌ Нет'}</div></div>
-      <div class="modal-fact"><div class="modal-fact-label">QS рейтинг</div><div class="modal-fact-val">${u.qs}</div></div>
+function openM(id){
+  const u=UNIS.find(x=>x.id===id);if(!u)return;
+  document.getElementById('mContent').innerHTML=`
+    <div class="mtitle">${u.name}</div>
+    <div class="mcity">📍 ${u.city} · ${typeLabel(u)}</div>
+    <div class="mfacts">
+      <div class="mfact"><div class="mfl">${t('mFounded')}</div><div class="mfv">${u.founded}</div></div>
+      <div class="mfact"><div class="mfl">${t('mLang')}</div><div class="mfv">${u.langs.join(' / ')}</div></div>
+      <div class="mfact"><div class="mfl">${t('mCost')}</div><div class="mfv">${u.cost}</div></div>
+      <div class="mfact"><div class="mfl">${t('mGrant')}</div><div class="mfv" style="color:${u.grant?'#16a34a':'#dc2626'}">${u.grant?t('grantY'):t('grantN')}</div></div>
     </div>
-    <div class="modal-section">
-      <h4>Программы</h4>
-      <ul class="curr-list">${u.programs.map(p => `<li>${p}</li>`).join('')}</ul>
-    </div>
-    <div class="modal-section">
-      <h4>Учебная программа включает</h4>
-      <ul class="curr-list">${u.curriculum.map(c => `<li>${c}</li>`).join('')}</ul>
-    </div>
-    <div class="modal-section">
-      <h4>Плюсы</h4>
-      <ul class="pros-list">${u.pros.map(p => `<li>${p}</li>`).join('')}</ul>
-    </div>
-    <div class="modal-section">
-      <h4>Минусы</h4>
-      <ul class="cons-list">${u.cons.map(c => `<li>${c}</li>`).join('')}</ul>
-    </div>
-    <a class="modal-website" href="https://${u.website}" target="_blank">🔗 ${u.website} ↗</a>
-  `;
-  document.getElementById('modalOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
+    <div class="msec"><h4>${t('mPrograms')}</h4><ul class="lcur">${u.programs.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+    <div class="msec"><h4>${t('mCurriculum')}</h4><ul class="lcur">${u.curriculum.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+    <div class="msec"><h4>${t('mPros')}</h4><ul class="lpro">${u.pros.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+    <div class="msec"><h4>${t('mCons')}</h4><ul class="lcon">${u.cons.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+    <a class="mweb" href="https://${u.website}" target="_blank">🔗 ${u.website} ↗</a>`;
+  document.getElementById('modalOv').classList.add('open');
+  document.body.style.overflow='hidden';
 }
+function closeMO(e){if(e.target===document.getElementById('modalOv'))closeM();}
+function closeM(){document.getElementById('modalOv').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
 
-function closeModal(e) {
-  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
-}
-function closeModalDirect() {
-  document.getElementById('modalOverlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
-
-/* --- COMPARE TABLE --- */
-function renderTable() {
-  const tbody = document.getElementById('compareTable');
-  tbody.innerHTML = UNIS.map(u => `
-    <tr onclick="openModal('${u.id}')" style="cursor:pointer;">
-      <td>${u.name}</td>
-      <td>${u.city}</td>
-      <td><div class="cell-lang">${u.languages.map(l => `<span class="lang-pill">${l}</span>`).join('')}</div></td>
+function renderTable(){
+  document.getElementById('cmpBody').innerHTML=UNIS.map(u=>`
+    <tr onclick="openM('${u.id}')">
+      <td>${u.name}</td><td>${u.city}</td>
+      <td><div class="lpills">${u.langs.map(l=>`<span class="lp">${l}</span>`).join('')}</div></td>
       <td>${u.cost}</td>
-      <td class="${u.grant ? 'cell-yes' : 'cell-no'}">${u.grant ? '✅ Есть' : '❌ Нет'}</td>
+      <td class="${u.grant?'cy':'cn'}">${u.grant?t('grantY'):t('grantN')}</td>
       <td>${u.qs}</td>
-    </tr>
-  `).join('');
+    </tr>`).join('');
 }
 
-/* INIT */
-renderCards();
-renderTable();
+function qa(key,val){
+  qAnswers[key]=val;
+  const steps=document.querySelectorAll('.qstep');
+  steps[qStep].classList.remove('active');qStep++;
+  document.querySelectorAll('#qProg span').forEach((s,i)=>s.classList.toggle('done',i<qStep));
+  if(qStep<steps.length)steps[qStep].classList.add('active');else showRes();
+}
+
+function showRes(){
+  const scored=UNIS.map(u=>{
+    let s=0;
+    const city=qAnswers.city;if(city==='any'||u.cityKey===city)s+=2;
+    const l=qAnswers.language;if(l==='any')s+=2;else if(u.langMatch.includes(l))s+=2;
+    const g=qAnswers.goal;if(g&&u.goalMatch.includes(g))s+=3;
+    const b=qAnswers.budget;if(b==='grant'&&!u.grant)s-=5;else if(u.budgetMatch.includes(b))s+=2;else if(b==='high')s+=1;
+    return{s,u};
+  }).sort((a,b)=>b.s-a.s).slice(0,3);
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById('resCards').innerHTML=scored.map((item,i)=>`
+    <div class="rcard${i===0?' top':''}" onclick="openM('${item.u.id}')">
+      <div class="rmed">${medals[i]}</div>
+      <div><div class="rname">${item.u.name}</div>
+      <div class="rsub">${item.u.city} · ${item.u.cost} · ${item.u.grant?t('grantY'):t('grantN')}</div>
+      <div class="rsub" style="margin-top:3px">${item.u.tags.join(' · ')}</div></div>
+    </div>`).join('');
+  document.getElementById('qResult').classList.add('active');
+}
+
+function qRestart(){
+  qAnswers={};qStep=0;
+  document.getElementById('qResult').classList.remove('active');
+  const steps=document.querySelectorAll('.qstep');
+  steps.forEach((s,i)=>s.classList.toggle('active',i===0));
+  document.querySelectorAll('#qProg span').forEach(s=>s.classList.remove('done'));
+}
+
+renderFilter();renderCards();renderTable();
 </script>
 </body>
 </html>
